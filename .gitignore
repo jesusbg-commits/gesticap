@@ -1,0 +1,16 @@
+# Configuración local con credenciales
+includes/db.config.php
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Copias y temporales
+*.bak
+*.tmp
+*~

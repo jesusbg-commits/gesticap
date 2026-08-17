@@ -1,0 +1,226 @@
+body { 
+    font-family: Arial; 
+    margin: 0; 
+    padding: 0; 
+    /* Ruta corregida: sube un nivel y entra en img */
+    background-image: url('../img/fondo-cerdos.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-color: #333; /* Color de respaldo por si falla la imagen */
+}
+
+header { 
+    background: rgba(51, 51, 51, 0.9); 
+    color: white; 
+    padding: 10px; 
+}
+
+header nav a { 
+    color: white; 
+    margin-right: 15px; 
+    text-decoration: none; 
+    /* --- LO QUE AÑADO --- */
+    display: inline-block;
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+/* EFECTO PARA LOS ENLACES DEL MENÚ */
+header nav a:hover {
+    transform: scale(1.2); /* Aumenta un 20% */
+    color: #ffcc00;        /* Cambia a color dorado */
+}
+
+/* IMPORTANTE: main debe tener fondo blanco para poder leer sobre la foto */
+main { 
+    padding: 20px; 
+    background: rgba(255, 255, 255, 0.9); 
+    margin: 20px;
+    border-radius: 8px;
+    min-height: 70vh;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+footer { 
+    background: #333; 
+    color: white; 
+    text-align: center; 
+    padding: 10px; 
+    width: 100%; 
+    /* CAMBIO: antes era position:fixed y tapaba el final del
+       contenido en paginas largas. Ahora fluye con la pagina. */
+    margin-top: 30px; 
+    box-sizing: border-box; 
+}
+
+/* LOGIN */
+.login-container { 
+    width: 300px; 
+    margin: 100px auto; 
+    padding: 20px; 
+    border: 1px solid #ccc; 
+    background: white; 
+    border-radius: 8px;
+}
+.login-container input { width: 100%; padding: 10px; margin: 5px 0; box-sizing: border-box; }
+.login-container button { width: 100%; padding: 10px; background:#333; color:white; border:none; cursor:pointer; }
+
+/* EFECTO PARA TODOS LOS BOTONES DEL SISTEMA */
+button:hover, .btn-add:hover {
+    transform: scale(1.05);
+    filter: brightness(1.1);
+    transition: 0.2s;
+}
+/* =====================================================================
+   DISEÑO RESPONSIVE
+   Añadido para que la aplicación se pueda usar desde el móvil, que es
+   como la abre bastante gente cuando le pasas el enlace.
+   ===================================================================== */
+
+/* --- Cabecera: título a la izquierda, botón hamburguesa a la derecha --- */
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header-top h1 {
+    margin: 0;
+    font-size: 1.6em;
+}
+
+/* El botón hamburguesa solo aparece en pantallas pequeñas */
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 42px;
+    height: 38px;
+    padding: 0;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 3px;
+    width: 24px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 2px;
+    transition: transform 0.25s ease, opacity 0.2s ease;
+}
+
+/* Las tres rayas se convierten en una X al abrir el menú */
+.menu-toggle.activo span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+.menu-toggle.activo span:nth-child(2) { opacity: 0; }
+.menu-toggle.activo span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+/* --- Tablas: en móvil se desplazan en horizontal en vez de desbordarse --- */
+.container table {
+    max-width: 100%;
+}
+
+/* --- Tablets y móviles grandes --- */
+@media (max-width: 900px) {
+    .container {
+        padding: 15px;
+        margin: 10px;
+    }
+
+    /* Las tarjetas del panel pasan a ocupar todo el ancho */
+    .container > div[style*="display:flex"],
+    .container > div[style*="display: flex"] {
+        flex-direction: column;
+    }
+}
+
+/* --- Móviles --- */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .header-top h1 {
+        font-size: 1.3em;
+    }
+
+    /* El menú se oculta y se despliega al pulsar la hamburguesa */
+    header nav {
+        display: none;
+        flex-direction: column;
+        margin-top: 12px;
+        border-top: 1px solid rgba(255,255,255,0.2);
+        padding-top: 10px;
+    }
+
+    header nav.abierto {
+        display: flex;
+    }
+
+    header nav a {
+        display: block;
+        padding: 11px 5px;
+        margin: 0;
+        border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    /* Las tablas anchas (Productos, Salidas...) se desplazan a un lado
+       en lugar de romper la maquetación */
+    .container table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    /* Los campos de los formularios se apilan y ocupan todo el ancho */
+    .container form input[type="text"],
+    .container form input[type="number"],
+    .container form input[type="email"],
+    .container form input[type="password"],
+    .container form input[type="date"],
+    .container form select,
+    .container form textarea {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+        margin-bottom: 10px;
+    }
+
+    .container form button {
+        width: 100%;
+        padding: 12px;
+    }
+
+    /* Botones de acción con más separación, para poder pulsarlos bien */
+    .container a[style*="padding"] {
+        display: inline-block;
+        margin-bottom: 8px;
+    }
+
+    h2 { font-size: 1.4em; }
+    h3 { font-size: 1.15em; }
+}
+
+/* --- Móviles pequeños --- */
+@media (max-width: 480px) {
+    .container {
+        padding: 12px;
+        margin: 6px;
+    }
+
+    .header-top h1 {
+        font-size: 1.1em;
+    }
+
+    body {
+        /* La imagen fija consume mucha batería y da problemas de scroll
+           en iOS; en pantallas pequeñas se deja normal. */
+        background-attachment: scroll;
+    }
+}

@@ -1,0 +1,11 @@
+Las capturas van en esta carpeta, con estos nombres exactos:
+
+  01-dashboard.png
+  02-entradas.png
+  03-caducidad.png
+  04-despiece.png
+  05-salidas.png
+  06-informes.png
+  07-permisos.png
+
+Se hacen con Win + Shift + S para recortar solo la zona que interesa.
